@@ -20,6 +20,7 @@ const MEMORIES = [
 export default function PhotoCarousel() {
   const [isRotating, setIsRotating] = useState(false);
   const [showFinalCard, setShowFinalCard] = useState(false);
+  const [selectedId, setSelectedId] = useState(null); // Track which photo is tapped on mobile
 
   useEffect(() => {
     const timer = setTimeout(() => setIsRotating(true), 3000);
@@ -42,12 +43,10 @@ export default function PhotoCarousel() {
           transition={{ duration: 1.5 }}
           className="text-center"
         >
-          {/* Increased text-xs to text-sm and font-serif to font-bold */}
-          <span className="block text-[#ff4d8d] text-sm italic font-bold tracking-[0.3em] uppercase opacity-90">
+          <span className="block text-[#ff4d8d] text-base italic font-black tracking-[0.3em] uppercase opacity-90">
             A Journey Through
           </span>
-          {/* Main heading size preserved but ensured bold across all devices */}
-          <h2 className="text-[#5a3e63] text-4xl md:text-7xl font-extrabold tracking-tighter">
+          <h2 className="text-[#5a3e63] text-4xl md:text-7xl font-black tracking-tighter">
             Rashmii&apos;s World
           </h2>
         </motion.div>
@@ -70,10 +69,11 @@ export default function PhotoCarousel() {
                 initial={{ opacity: 0, scale: 0.5, z: 0 }}
                 animate={{ opacity: 1, scale: 1, z: radius }}
                 transition={{ duration: 2, delay: i * 0.1 }}
-                className="w-36 h-52 md:w-52 md:h-72 bg-white p-2 rounded-xl shadow-2xl border-[6px] border-white group relative cursor-pointer"
-                style={{
-                  backfaceVisibility: "hidden",
-                }}
+                onClick={() => setSelectedId(selectedId === item.id ? null : item.id)} // Toggle on Click
+                onMouseEnter={() => setSelectedId(item.id)} // Support Laptop Hover
+                onMouseLeave={() => setSelectedId(null)}
+                className="w-40 h-56 md:w-52 md:h-72 bg-white p-2 rounded-xl shadow-2xl border-[6px] border-white relative cursor-pointer"
+                style={{ backfaceVisibility: "hidden" }}
               >
                 <img 
                   src={item.image} 
@@ -81,18 +81,20 @@ export default function PhotoCarousel() {
                   className="w-full h-full object-cover rounded-lg" 
                 />
 
-                {/* Always Visible Title - Increased to text-[11px] and extra bold */}
+                {/* Always Visible Badge */}
                 <div className="absolute bottom-2 left-2 z-20">
-                    <p className="bg-white/95 backdrop-blur-sm px-2 py-1 rounded text-[#ff4d8d] font-black text-[11px] uppercase tracking-wider shadow-sm">
+                    <p className="bg-white/95 backdrop-blur-sm px-2 py-1 rounded text-[#ff4d8d] font-black text-[12px] uppercase tracking-wider shadow-sm">
                        {item.title}
                      </p>
                 </div>
 
-                {/* Hover Memory Line - Increased title to 12px and line text to 13px */}
-                <div className="absolute inset-x-0 bottom-0 p-3 z-30 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                  <div className="bg-white/95 backdrop-blur-md p-3 rounded-lg shadow-xl border border-pink-100">
-                    <p className="text-[#ff4d8d] font-black text-[12px] uppercase mb-1">{item.title}</p>
-                    <p className="text-[#5a3e63] text-[13px] font-semibold italic leading-snug">&ldquo;{item.line}&rdquo;</p>
+                {/* Memory Line - Triggered by selectedId (Works on Mobile Tap) */}
+                <div className={`absolute inset-x-0 bottom-0 p-3 z-30 transition-all duration-500 
+                  ${selectedId === item.id ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0 pointer-events-none'}`}
+                >
+                  <div className="bg-white/98 backdrop-blur-md p-4 rounded-lg shadow-2xl border-2 border-pink-200">
+                    <p className="text-[#ff4d8d] font-black text-[14px] uppercase mb-1">{item.title}</p>
+                    <p className="text-[#5a3e63] text-[15px] font-bold italic leading-tight">&ldquo;{item.line}&rdquo;</p>
                   </div>
                 </div>
               </motion.div>
@@ -101,7 +103,7 @@ export default function PhotoCarousel() {
         })}
       </motion.div>
 
-      {/* Button - Increased text size to 14px and padding for better mobile interaction */}
+      {/* Message Button */}
       <div className="absolute bottom-10 inset-x-0 flex justify-center z-[60]">
         <AnimatePresence>
           {isRotating && (
@@ -111,7 +113,7 @@ export default function PhotoCarousel() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setShowFinalCard(true)}
-              className="px-10 py-4 bg-white/95 backdrop-blur-md border-2 border-[#ff85a2] text-[#ff4d8d] font-black rounded-full shadow-lg uppercase tracking-widest text-sm"
+              className="px-12 py-5 bg-white border-2 border-[#ff85a2] text-[#ff4d8d] font-black rounded-full shadow-xl uppercase tracking-widest text-base"
             >
               See My Message 💌
             </motion.button>

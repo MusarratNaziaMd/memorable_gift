@@ -50,12 +50,18 @@ export default function StartScreen({ onStart }) {
         }}
       >
         {/* Ribbon badge - Bolder and larger */}
+        {/* Ribbon badge - Decreased width */}
         <div
-          className="absolute -top-5 left-1/2 -translate-x-1/2 text-white text-[14px] font-black tracking-[0.22em] uppercase px-7 py-2 rounded-full shadow-lg"
-          style={{ background: '#f472b6', fontFamily: "'DM Sans', sans-serif" }}
+          className="absolute -top-5 left-1/2 -translate-x-1/2 text-white text-[13px] font-black tracking-[0.1em] uppercase px-4 py-2 rounded-full shadow-lg"
+          style={{ 
+            background: '#f472b6', 
+            fontFamily: "'DM Sans', sans-serif",
+            whiteSpace: 'nowrap' // Ensures the text stays on one line
+          }}
         >
           A surprise just for you
         </div>
+                
           
         {/* Kawaii GIF */}
         <motion.div
