@@ -1,4 +1,3 @@
-         
 'use client';
 import { motion } from 'framer-motion';
 
@@ -8,23 +7,23 @@ export default function StartScreen({ onStart }) {
       style={{ background: 'linear-gradient(135deg, #fff0f5 0%, #fde8f0 40%, #fce4f2 70%, #f9e4fb 100%)' }}
     >
       {/* Soft petal blobs */}
-      <div className="absolute -top-20 -left-16 w-80 h-80 rounded-[50%_0_50%_0] opacity-20"
+      <div className="absolute -top-20 -left-16 w-80 h-80 rounded-[50%_0_50%_0] opacity-25"
         style={{ background: '#fda4cf' }} />
-      <div className="absolute -bottom-10 -right-10 w-52 h-52 rounded-[50%_0_50%_0] opacity-15"
+      <div className="absolute -bottom-10 -right-10 w-52 h-52 rounded-[50%_0_50%_0] opacity-20"
         style={{ background: '#f9a8d4' }} />
-      <div className="absolute top-10 right-5 w-36 h-36 rounded-full opacity-20"
+      <div className="absolute top-10 right-5 w-36 h-36 rounded-full opacity-25"
         style={{ background: '#fbcfe8' }} />
 
       {/* Floating petals */}
       {['🌸', '✿', '🌷', '✦', '🌸'].map((icon, i) => (
         <motion.span
           key={i}
-          className="absolute text-sm pointer-events-none"
+          className="absolute text-lg pointer-events-none"
           style={{
             left: `${[12, 80, 60, 30, 90][i]}%`,
             top: `${[70, 75, 80, 65, 60][i]}%`,
           }}
-          animate={{ y: [-0, -90], opacity: [0, 0.5, 0.3, 0] }}
+          animate={{ y: [-0, -110], opacity: [0, 0.6, 0.4, 0] }}
           transition={{
             duration: 6,
             repeat: Infinity,
@@ -41,18 +40,18 @@ export default function StartScreen({ onStart }) {
         initial={{ opacity: 0, y: 28, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.9, ease: [0.22, 0.68, 0, 1.2] }}
-        className="relative text-center px-12 py-14 max-w-sm w-[90%]"
+        className="relative text-center px-10 py-16 max-w-sm w-[92%]"
         style={{
-          background: 'rgba(255,255,255,0.72)',
-          backdropFilter: 'blur(18px)',
-          border: '1px solid rgba(255,180,210,0.35)',
-          borderRadius: '28px',
-          boxShadow: '0 8px 48px rgba(230,100,160,0.12), 0 2px 12px rgba(220,80,150,0.07)',
+          background: 'rgba(255,255,255,0.85)',
+          backdropFilter: 'blur(20px)',
+          border: '2px solid rgba(255,180,210,0.45)',
+          borderRadius: '32px',
+          boxShadow: '0 12px 60px rgba(230,100,160,0.18)',
         }}
       >
-        {/* Ribbon badge */}
+        {/* Ribbon badge - Bolder and larger */}
         <div
-          className="absolute -top-4 left-1/2 -translate-x-1/2 text-white text-[13px] font-bold tracking-[0.2em] uppercase px-6 py-1.5 rounded-full shadow-md"
+          className="absolute -top-5 left-1/2 -translate-x-1/2 text-white text-[14px] font-black tracking-[0.22em] uppercase px-7 py-2 rounded-full shadow-lg"
           style={{ background: '#f472b6', fontFamily: "'DM Sans', sans-serif" }}
         >
           A surprise just for you
@@ -62,84 +61,78 @@ export default function StartScreen({ onStart }) {
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.3, duration: 0.6, ease: [0.22, 0.68, 0, 1.2] }}
-          className="mb-5 flex justify-center"
+          className="mb-6 flex justify-center mt-2"
         >
           <img
             src="./gifs/start.gif"
-            alt="kawaii anime girl"
+            alt="kawaii"
             style={{
-              width: '120px',
-              height: '120px',
+              width: '135px',
+              height: '135px',
               borderRadius: '50%',
               objectFit: 'cover',
-              border: '3px solid rgba(244,114,182,0.4)',
-              boxShadow: '0 4px 20px rgba(236,72,153,0.2)',
+              border: '4px solid #f472b6',
+              boxShadow: '0 8px 25px rgba(236,72,153,0.3)',
             }}
           />
         </motion.div>
 
-        {/* Headline */}
+        {/* Headline - High visibility for video/mobile */}
         <h1
-            className="text-4xl md:text-5xl font-bold leading-[1.15] mb-4" // Increased weight and mobile spacing
-            style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              color: '#c2185b',
-              letterSpacing: '0.01em',
-            }}
+          className="text-5xl font-bold leading-[1.1] mb-5"
+          style={{
+            fontFamily: "'Cormorant Garamond', serif",
+            color: '#9d0d43',
+            letterSpacing: '0.01em',
+          }}
         >
-          For My{' '}
-          <em style={{ fontStyle: 'italic', color: '#e91e8c' }}>Favourite</em>
+          For My <br/>
+          <em style={{ fontStyle: 'italic', color: '#e91e8c', fontWeight: '900' }}>Favourite</em>
           <br />Person
         </h1>
 
-        {/* Divider */}
-        <div className="flex items-center gap-2 mx-auto my-4" style={{ width: '75%' }}>
-          <div className="flex-1 h-px" style={{ background: 'linear-gradient(90deg, transparent, #f9a8d4, transparent)' }} />
-          <div className="w-1.5 h-1.5 rounded-full" style={{ background: '#f9a8d4' }} />
-          <div className="flex-1 h-px" style={{ background: 'linear-gradient(90deg, transparent, #f9a8d4, transparent)' }} />
+        {/* Bolder Divider */}
+        <div className="flex items-center gap-2 mx-auto my-6" style={{ width: '80%' }}>
+          <div className="flex-1 h-[2px]" style={{ background: '#f9a8d4' }} />
+          <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#f472b6' }} />
+          <div className="flex-1 h-[2px]" style={{ background: '#f9a8d4' }} />
         </div>
 
-        {/* Subtitle */}
+        {/* Subtitle - Significantly bolder for mobile eyes */}
         <p
-          className="text-base md:text-lg leading-relaxed mb-8 font-medium" // Text-base is much better for mobile eyes
+          className="text-lg leading-relaxed mb-10 font-bold"
           style={{
             fontFamily: "'DM Sans', sans-serif",
-            color: '#8a3a65', // Darkened slightly for better contrast on mobile
-            letterSpacing: '0.02em',
+            color: '#8a3a65',
+            letterSpacing: '0.01em',
           }}
         >
           I made something from the heart,<br />
-          filled with all the love I have for you.<br />
-          Are you ready to feel it?
+          filled with all my love.<br />
+          Are you ready?
         </p>
 
-        {/* CTA Button */}
+        {/* CTA Button - Bolder and Larger */}
         <motion.button
           onClick={onStart}
-          whileHover={{ y: -2, scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          // className="text-white text-[13px] tracking-widest uppercase px-10 py-4 rounded-full border-none cursor-pointer"
-          className="text-white text-[15px] md:text-[16px] font-bold tracking-widest uppercase px-8 py-4 rounded-full border-none cursor-pointer" // Increased size and weight
+          whileHover={{ y: -2, scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
+          className="text-white text-[16px] font-black tracking-[0.18em] uppercase px-12 py-5 rounded-full border-none cursor-pointer shadow-xl"
           style={{
             background: 'linear-gradient(135deg, #f472b6 0%, #ec4899 60%, #db2777 100%)',
-            boxShadow: '0 6px 24px rgba(236,72,153,0.3)',
             fontFamily: "'DM Sans', sans-serif",
-            letterSpacing: '0.15em',
           }}
         >
           Open Your Surprise ✦
         </motion.button>
 
-        {/* Footer note */}
+        {/* Footer note - Bolded for visibility */}
         <p
-          
-          className="mt-6 text-base" // Increased to 16px (text-base)
+          className="mt-8 text-lg font-bold"
           style={{
             fontFamily: "'Cormorant Garamond', serif",
             fontStyle: 'italic',
-            fontWeight: '600', // Made semi-bold so the italic text doesn't look "thin"
-            color: '#c25a83', // Darkened for readability
+            color: '#c25a83',
             letterSpacing: '0.04em',
           }}
         >
@@ -149,4 +142,3 @@ export default function StartScreen({ onStart }) {
     </div>
   );
 }
-
