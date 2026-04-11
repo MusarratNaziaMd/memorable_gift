@@ -4,11 +4,11 @@
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
-import StartScreen from '@/components/StartScreen';
-import Countdown from '@/components/Countdown';
-import CakeStage from '@/components/CakeStage';
-import PhotoCarousel from '@/components/PhotoCarousel';
-import FinalMessage from '@/components/FinalMessage';
+import StartScreen from './components/StartScreen';
+import Countdown from './components/Countdown';
+import CakeStage from './components/CakeStage';
+import PhotoCarousel from './components/PhotoCarousel';
+import FinalMessage from './components/FinalMessage';
 
 export default function BirthdayProject() {
   const [stage, setStage] = useState('start');
