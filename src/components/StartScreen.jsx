@@ -3,18 +3,16 @@ import { motion } from 'framer-motion';
 
 export default function StartScreen({ onStart }) {
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden"
+    <div className="relative min-h-screen flex items-center justify-center overflow-x-hidden"
       style={{ background: 'linear-gradient(135deg, #fff0f5 0%, #fde8f0 40%, #fce4f2 70%, #f9e4fb 100%)' }}
     >
-      {/* Soft petal blobs */}
+      {/* Decorative Blobs */}
       <div className="absolute -top-20 -left-16 w-80 h-80 rounded-[50%_0_50%_0] opacity-25"
         style={{ background: '#fda4cf' }} />
       <div className="absolute -bottom-10 -right-10 w-52 h-52 rounded-[50%_0_50%_0] opacity-20"
         style={{ background: '#f9a8d4' }} />
-      <div className="absolute top-10 right-5 w-36 h-36 rounded-full opacity-25"
-        style={{ background: '#fbcfe8' }} />
 
-      {/* Floating petals */}
+      {/* Floating Elements */}
       {['🌸', '✿', '🌷', '✦', '🌸'].map((icon, i) => (
         <motion.span
           key={i}
@@ -35,33 +33,34 @@ export default function StartScreen({ onStart }) {
         </motion.span>
       ))}
 
-      {/* Card */}
+      {/* Main Card */}
       <motion.div
         initial={{ opacity: 0, y: 28, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.9, ease: [0.22, 0.68, 0, 1.2] }}
-        className="relative text-center px-10 py-16 max-w-sm w-[92%]"
+        className="relative text-center px-10 py-16 max-w-sm w-[92%] mx-auto"
         style={{
           background: 'rgba(255,255,255,0.85)',
           backdropFilter: 'blur(20px)',
           border: '2px solid rgba(255,180,210,0.45)',
           borderRadius: '32px',
           boxShadow: '0 12px 60px rgba(230,100,160,0.18)',
+          marginTop: '40px' // Provides space so ribbon isn't cut by screen edge
         }}
       >
-        {/* Ribbon badge - Bolder and larger */}
-        {/* Ribbon badge - Decreased width */}
+        {/* Ribbon Badge - Fixed Position & Width */}
         <div
-          className="absolute -top-5 left-1/2 -translate-x-1/2 text-white text-[13px] font-black tracking-[0.1em] uppercase px-4 py-2 rounded-full shadow-lg"
+          className="absolute left-1/2 -translate-x-1/2 text-white text-[14px] font-black tracking-[0.12em] uppercase px-6 py-2 rounded-full shadow-lg"
           style={{ 
             background: '#f472b6', 
             fontFamily: "'DM Sans', sans-serif",
-            whiteSpace: 'nowrap' // Ensures the text stays on one line
+            top: '-22px', // Sits perfectly on the border
+            zIndex: 50,
+            whiteSpace: 'nowrap'
           }}
         >
           A surprise just for you
         </div>
-                
           
         {/* Kawaii GIF */}
         <motion.div
@@ -73,8 +72,8 @@ export default function StartScreen({ onStart }) {
             src="./gifs/start.gif"
             alt="kawaii"
             style={{
-              width: '135px',
-              height: '135px',
+              width: '130px',
+              height: '130px',
               borderRadius: '50%',
               objectFit: 'cover',
               border: '4px solid #f472b6',
@@ -83,13 +82,12 @@ export default function StartScreen({ onStart }) {
           />
         </motion.div>
 
-        {/* Headline - High visibility for video/mobile */}
+        {/* Headline */}
         <h1
           className="text-5xl font-bold leading-[1.1] mb-5"
           style={{
             fontFamily: "'Cormorant Garamond', serif",
             color: '#9d0d43',
-            letterSpacing: '0.01em',
           }}
         >
           For My <br/>
@@ -97,20 +95,19 @@ export default function StartScreen({ onStart }) {
           <br />Person
         </h1>
 
-        {/* Bolder Divider */}
+        {/* Divider */}
         <div className="flex items-center gap-2 mx-auto my-6" style={{ width: '80%' }}>
           <div className="flex-1 h-[2px]" style={{ background: '#f9a8d4' }} />
           <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#f472b6' }} />
           <div className="flex-1 h-[2px]" style={{ background: '#f9a8d4' }} />
         </div>
 
-        {/* Subtitle - Significantly bolder for mobile eyes */}
+        {/* Subtitle */}
         <p
           className="text-lg leading-relaxed mb-10 font-bold"
           style={{
             fontFamily: "'DM Sans', sans-serif",
             color: '#8a3a65',
-            letterSpacing: '0.01em',
           }}
         >
           I made something from the heart,<br />
@@ -118,7 +115,7 @@ export default function StartScreen({ onStart }) {
           Are you ready?
         </p>
 
-        {/* CTA Button - Bolder and Larger */}
+        {/* CTA Button */}
         <motion.button
           onClick={onStart}
           whileHover={{ y: -2, scale: 1.04 }}
@@ -132,14 +129,13 @@ export default function StartScreen({ onStart }) {
           Open Your Surprise ✦
         </motion.button>
 
-        {/* Footer note - Bolded for visibility */}
+        {/* Footer */}
         <p
           className="mt-8 text-lg font-bold"
           style={{
             fontFamily: "'Cormorant Garamond', serif",
             fontStyle: 'italic',
             color: '#c25a83',
-            letterSpacing: '0.04em',
           }}
         >
           made with love, just for you ♡
