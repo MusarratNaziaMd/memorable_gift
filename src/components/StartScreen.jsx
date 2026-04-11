@@ -1,35 +1,4 @@
-// 'use client';
-// import { motion } from 'framer-motion';
-
-// export default function StartScreen({ onStart }) {
-//   return (
-//     <motion.div 
-//       initial={{ opacity: 0, y: 20 }}
-//       animate={{ opacity: 1, y: 0 }}
-//       className="glass-card p-12 text-center max-w-lg shadow-[0_20px_50px_rgba(255,133,162,0.2)]"
-//     >
-//       <motion.div
-//         animate={{ scale: [1, 1.1, 1] }}
-//         transition={{ repeat: Infinity, duration: 4 }}
-//         className="text-6xl mb-6"
-//       >
-//         💌
-//       </motion.div>
-//       <h1 className="text-4xl font-bold text-[#ff85a2] mb-4 font-serif">
-//         Hey Beautiful!
-//       </h1>
-//       <p className="text-[#a881af] mb-8 leading-relaxed">
-//         I made something special just for you. Ready to dive into the magic?
-//       </p>
-//       <button 
-//         onClick={onStart}
-//         className="bg-[#ff85a2] text-white px-10 py-4 rounded-full font-bold tracking-wide hover:shadow-pink-glow transition-all active:scale-95"
-//       >
-//         OPEN SURPRISE ✨
-//       </button>
-//     </motion.div>
-//   );
-// }
+         
 'use client';
 import { motion } from 'framer-motion';
 
@@ -83,12 +52,12 @@ export default function StartScreen({ onStart }) {
       >
         {/* Ribbon badge */}
         <div
-          className="absolute -top-4 left-1/2 -translate-x-1/2 text-white text-[11px] tracking-widest uppercase px-5 py-1 rounded-full"
+          className="absolute -top-4 left-1/2 -translate-x-1/2 text-white text-[13px] font-bold tracking-[0.2em] uppercase px-6 py-1.5 rounded-full shadow-md"
           style={{ background: '#f472b6', fontFamily: "'DM Sans', sans-serif" }}
         >
           A surprise just for you
         </div>
-
+          
         {/* Kawaii GIF */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
@@ -112,12 +81,12 @@ export default function StartScreen({ onStart }) {
 
         {/* Headline */}
         <h1
-          className="text-4xl font-light leading-tight mb-3"
-          style={{
-            fontFamily: "'Cormorant Garamond', serif",
-            color: '#c2185b',
-            letterSpacing: '0.01em',
-          }}
+            className="text-4xl md:text-5xl font-bold leading-[1.15] mb-4" // Increased weight and mobile spacing
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              color: '#c2185b',
+              letterSpacing: '0.01em',
+            }}
         >
           For My{' '}
           <em style={{ fontStyle: 'italic', color: '#e91e8c' }}>Favourite</em>
@@ -133,10 +102,10 @@ export default function StartScreen({ onStart }) {
 
         {/* Subtitle */}
         <p
-          className="text-sm leading-relaxed mb-8 font-light"
+          className="text-base md:text-lg leading-relaxed mb-8 font-medium" // Text-base is much better for mobile eyes
           style={{
             fontFamily: "'DM Sans', sans-serif",
-            color: '#9c4b7a',
+            color: '#8a3a65', // Darkened slightly for better contrast on mobile
             letterSpacing: '0.02em',
           }}
         >
@@ -150,7 +119,8 @@ export default function StartScreen({ onStart }) {
           onClick={onStart}
           whileHover={{ y: -2, scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
-          className="text-white text-[13px] tracking-widest uppercase px-10 py-4 rounded-full border-none cursor-pointer"
+          // className="text-white text-[13px] tracking-widest uppercase px-10 py-4 rounded-full border-none cursor-pointer"
+          className="text-white text-[15px] md:text-[16px] font-bold tracking-widest uppercase px-8 py-4 rounded-full border-none cursor-pointer" // Increased size and weight
           style={{
             background: 'linear-gradient(135deg, #f472b6 0%, #ec4899 60%, #db2777 100%)',
             boxShadow: '0 6px 24px rgba(236,72,153,0.3)',
@@ -163,11 +133,13 @@ export default function StartScreen({ onStart }) {
 
         {/* Footer note */}
         <p
-          className="mt-5 text-sm"
+          
+          className="mt-6 text-base" // Increased to 16px (text-base)
           style={{
             fontFamily: "'Cormorant Garamond', serif",
             fontStyle: 'italic',
-            color: '#d4789e',
+            fontWeight: '600', // Made semi-bold so the italic text doesn't look "thin"
+            color: '#c25a83', // Darkened for readability
             letterSpacing: '0.04em',
           }}
         >

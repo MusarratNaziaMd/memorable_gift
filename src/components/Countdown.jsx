@@ -1,38 +1,3 @@
-// 'use client';
-// import { useState, useEffect } from 'react';
-// import { motion, AnimatePresence } from 'framer-motion';
-
-// export default function Countdown({ onComplete }) {
-//   const [count, setCount] = useState(3);
-
-//   useEffect(() => {
-//     if (count > 0) {
-//       const timer = setTimeout(() => setCount(count - 1), 1000);
-//       return () => clearTimeout(timer);
-//     } else {
-//       onComplete();
-//     }
-//   }, [count, onComplete]);
-
-//   return (
-//     <div className="flex flex-col items-center justify-center">
-//       <AnimatePresence mode="wait">
-//         <motion.div
-//           key={count}
-//           initial={{ opacity: 0, scale: 0.2 }}
-//           animate={{ opacity: 1, scale: 1 }}
-//           exit={{ opacity: 0, scale: 2 }}
-//           transition={{ duration: 0.5 }}
-//           className="text-[12rem] font-black text-[#ff85a2] drop-shadow-2xl"
-//         >
-//           {count > 0 ? count : "✨"}
-//         </motion.div>
-//       </AnimatePresence>
-//       <p className="text-[#a881af] font-medium tracking-widest mt-4">HOLD YOUR BREATH...</p>
-//     </div>
-//   );
-// }
-
 'use client';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -100,9 +65,11 @@ export default function Countdown({ onComplete }) {
       <div className="relative z-10 flex flex-col items-center text-center">
 
         {/* Top label */}
+
         <div
           className="flex items-center gap-3 mb-8"
-          style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 300, letterSpacing: '0.22em', color: '#d4789e', textTransform: 'uppercase' }}
+          // style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 300, letterSpacing: '0.22em', color: '#d4789e', textTransform: 'uppercase' }}
+          style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', fontWeight: 600, letterSpacing: '0.22em', color: '#c25a83', textTransform: 'uppercase' }}
         >
           <span style={{ display: 'block', width: 40, height: '0.5px', background: 'linear-gradient(90deg, transparent, #f9a8d4)' }} />
           something magical awaits
@@ -137,11 +104,11 @@ export default function Countdown({ onComplete }) {
                 <span
                   style={{
                     fontFamily: "'Cormorant Garamond', serif",
-                    fontSize: '120px',
-                    fontWeight: 300,
+                    fontSize: '130px',
+                    fontWeight: 600,
                     color: '#c2185b',
                     lineHeight: 1,
-                    letterSpacing: '-4px',
+                    letterSpacing: '-2px',
                     display: 'block',
                   }}
                 >
@@ -187,11 +154,11 @@ export default function Countdown({ onComplete }) {
             style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontStyle: 'italic',
-              fontSize: '16px',
-              fontWeight: 300,
-              color: '#9c4b7a',
-              marginTop: '22px',
-              letterSpacing: '0.06em',
+              fontSize: '20px',
+              fontWeight: 600,
+              color: '#8a3a65',
+              marginTop: '26px',
+              letterSpacing: '0.04em',
             }}
           >
             {subLabels[count]}
