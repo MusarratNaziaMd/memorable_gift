@@ -87,7 +87,7 @@ export default function BirthdayProject() {
             transition={{ duration: 0.6, ease: [0.22, 0.68, 0, 1.2] }}
             className="absolute inset-0"
           >
-            {stage === 'start'     && <StartScreen  onStart={()   => setStage('countdown')} />}
+            {stage === 'start' && <StartScreen onStart={() => { audioRef.current?.play().then(() => setMusicOn(true)).catch(() => {}); setStage('countdown'); }} />}
             {stage === 'countdown' && <Countdown     onComplete={() => setStage('cake')}      />}
             {stage === 'cake'      && <CakeStage     onComplete={() => setStage('carousel')}  />}
             {stage === 'carousel'  && <PhotoCarousel onComplete={() => setStage('final')} />}
