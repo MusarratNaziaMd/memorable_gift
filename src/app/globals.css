@@ -1,24 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --pink-light: #fff5f7;
-  --pink-accent: #ff85a2;
-  --lavender: #f3f0ff;
+  --blush: #FFF0F5;
+  --pink-light: #FFE4EC;
+  --pink-pale: #FADADD;
+  --pink-dark: #db2777;
+  --pink-medium: #ec4899;
+  --pink-soft: #f472b6;
+  --pink-deep: #be185d;
+  --text-dark: #1f0a12;
+  --text-soft: #8c5c72;
+  --glow: rgba(219, 39, 119, 0.1);
 }
 
 body {
-  background: linear-gradient(135deg, var(--pink-light) 0%, var(--lavender) 100%);
-  color: #4a4a4a;
+  background: linear-gradient(135deg, var(--blush) 0%, var(--pink-light) 100%);
+  color: var(--text-dark);
   overflow-x: hidden;
 }
 
-/* Pinterest-style Glass Effect */
 .glass-card {
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 242, 248, 0.75);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(236, 72, 153, 0.25);
   border-radius: 32px;
-  box-shadow: 0 10px 30px rgba(255, 133, 162, 0.1);
+  box-shadow: 0 10px 30px var(--glow);
 }
 
 .no-scrollbar::-webkit-scrollbar {

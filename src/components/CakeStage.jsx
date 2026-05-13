@@ -1,221 +1,187 @@
 'use client';
-import { useState } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 
-// ── SHARED STICKER COMPONENT ──────────────────────────────────
-function CakeSticker({ emoji, scale = 1 }) {
+function Flame({ delay = 0 }) {
+  return (
+    <motion.span
+      style={{ fontSize: 24, lineHeight: 1, display: 'block' }}
+      animate={{ scale: [1, 1.3, 0.85, 1.15, 1], opacity: [1, 0.75, 1, 0.65, 1] }}
+      transition={{ repeat: Infinity, duration: 0.5 + delay * 0.06, ease: 'easeInOut' }}
+    >
+      🔥
+    </motion.span>
+  );
+}
+
+function Candle({ lit, onBlow, index, total }) {
   return (
     <motion.div
-      style={{
-        width: 200, 
-        height: 200, 
-        borderRadius: '50%',
-        background: 'rgba(255, 255, 255, 0.7)',
-        backdropFilter: 'blur(10px)',
-        border: '4px solid rgba(244, 114, 182, 0.5)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontSize: '110px', 
-        boxShadow: '0 20px 50px rgba(236, 72, 153, 0.25)',
-        userSelect: 'none'
-      }}
-      animate={{ scale: scale }}
+      initial={{ y: 20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: index * 0.08 }}
+      onClick={lit ? onBlow : undefined}
+      className="relative flex flex-col items-center"
+      style={{ cursor: lit ? 'pointer' : 'default', width: 24, userSelect: 'none' }}
+      whileTap={lit ? { scale: 0.85 } : {}}
     >
-      {emoji}
-    </motion.div>
-  );
-}
-
-// ── PHASE 1 ── Happy Birthday Wish ──────────────────────────────────────────
-function WishPhase({ onNext }) {
-  return (
-    <motion.div
-      key="wish"
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -20 }}
-      className="flex flex-col items-center text-center px-6"
-    >
-      <motion.div
-        className="flex items-center gap-3 mb-8"
-        style={{ fontFamily: "'DM Sans',sans-serif", fontSize: 16, fontWeight: 900, letterSpacing: '0.25em', color: '#d4789e', textTransform: 'uppercase' }}
-      >
-        <span style={{ width: 45, height: '3px', background: 'linear-gradient(90deg,transparent,#f472b6)' }} />
-        from the heart
-        <span style={{ width: 45, height: '3px', background: 'linear-gradient(90deg,#f472b6,transparent)' }} />
-      </motion.div>
-
-      <motion.h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 'clamp(62px, 18vw, 84px)', fontWeight: 900, color: '#9d0d43', lineHeight: 1, marginBottom: 10 }}>
-        Happy <br/><em style={{ fontStyle: 'italic', color: '#e91e8c' }}>Birthday</em>
-      </motion.h1>
-
-      <motion.div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: 44, fontWeight: 800, color: '#c2185b', marginBottom: 40 }}>
-        Rashmii ♡
-      </motion.div>
-
-      <motion.button
-        whileHover={{ y: -3, scale: 1.05 }} whileTap={{ scale: 0.95 }}
-        onClick={onNext}
-        style={{
-          background: 'linear-gradient(135deg,#f472b6,#ec4899,#db2777)',
-          color: 'white', border: 'none', padding: '22px 55px', borderRadius: 60,
-          fontFamily: "'DM Sans',sans-serif", fontSize: 17, fontWeight: 900, letterSpacing: '0.18em',
-          textTransform: 'uppercase', cursor: 'pointer', boxShadow: '0 12px 35px rgba(236,72,153,0.4)',
-        }}
-      >
-        See your cake ✦
-      </motion.button>
-    </motion.div>
-  );
-}
-
-// ── PHASE 2 ── Cake with Candles ─────────────────────────
-function CakeUnblown({ onBlow }) {
-  return (
-    <motion.div key="cake-unblown" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center text-center">
-      <p style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: 30, fontWeight: 900, color: '#9d0d43', marginBottom: 45 }}>
-        your special cake...
-      </p>
-
-      <CakeSticker emoji="🎂" />
-
-      <motion.button
-        whileHover={{ y: -3, scale: 1.05 }} whileTap={{ scale: 0.95 }}
-        onClick={onBlow}
-        style={{
-          marginTop: 55,
-          background: 'white',
-          border: '4px solid #f472b6', color: '#c2185b',
-          padding: '20px 50px', borderRadius: 60,
-          fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: 28, fontWeight: 900,
-          cursor: 'pointer', boxShadow: '0 10px 25px rgba(236, 72, 153, 0.2)'
-        }}
-      >
-        Blow the candles ✨
-      </motion.button>
-    </motion.div>
-  );
-}
-
-// ── PHASE 3 ── Blown + Touch to Cut Button ──────────────────────────────
-function CakeBlown({ onCut }) {
-  return (
-    <motion.div key="cake-blown" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex flex-col items-center text-center px-6">
-      <motion.div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: 40, fontWeight: 900, color: '#9d0d43', marginBottom: 40 }}>
-        Make a wish... 🌸
-      </motion.div>
-
-      <motion.div
-        animate={{ scale: [1, 1.08, 1] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-        onClick={onCut}
-        style={{ cursor: 'pointer', marginBottom: 45 }}
-      >
-        <CakeSticker emoji="🎂" scale={1.1} /> 
-      </motion.div>
-
-      {/* NEW: Dedicated Button for Mobile Interaction */}
-      <motion.button
-        whileHover={{ scale: 1.05, y: -2 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={onCut}
-        style={{
-          background: 'rgba(255, 255, 255, 0.95)',
-          border: '3px solid #f472b6',
-          color: '#db2777',
-          padding: '18px 45px',
-          borderRadius: '50px',
-          fontFamily: "'DM Sans', sans-serif",
-          fontSize: '16px',
-          fontWeight: 900,
-          letterSpacing: '0.15em',
-          textTransform: 'uppercase',
-          cursor: 'pointer',
-          boxShadow: '0 10px 30px rgba(236, 72, 153, 0.25)',
-        }}
-      >
-        Touch to cut the cake 🍰
-      </motion.button>
-
-      <motion.p
-        animate={{ opacity: [0.4, 0.8, 0.4] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-        style={{ marginTop: 20, fontFamily: "'Cormorant Garamond',serif", fontSize: 19, fontWeight: 700, fontStyle: 'italic', color: '#d4789e' }}
-      >
-        (or tap the cake directly)
-      </motion.p>
-    </motion.div>
-  );
-}
-
-// ── PHASE 4 ── Cake Cut + Memories Button ────────────────────────────────────
-function CakeCut({ onComplete }) {
-  return (
-    <motion.div key="cake-cut" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center text-center px-6">
-      <motion.div style={{ fontFamily: "'DM Sans',sans-serif", fontSize: 17, fontWeight: 900, letterSpacing: '0.25em', color: '#db2777', textTransform: 'uppercase', marginBottom: 45 }}>
-        ✧ a sweet moment ✧
-      </motion.div>
-
-      <div style={{ marginBottom: 45 }}>
-        <CakeSticker emoji="🍰" />
-      </div>
-
-      <motion.div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: 38, fontWeight: 900, color: '#9d0d43', marginBottom: 55 }}>
-        Wishes are <br/> coming true ♡
-      </motion.div>
-
-      <motion.button
-        whileHover={{ y: -3, scale: 1.05 }} whileTap={{ scale: 0.95 }}
-        onClick={onComplete}
-        style={{
-          background: 'linear-gradient(135deg,#f472b6,#ec4899,#db2777)',
-          color: 'white', border: 'none', padding: '22px 65px', borderRadius: 60,
-          fontFamily: "'DM Sans',sans-serif", fontSize: 18, fontWeight: 900, letterSpacing: '0.18em',
-          textTransform: 'uppercase', cursor: 'pointer', boxShadow: '0 15px 40px rgba(236,72,153,0.45)',
-        }}
-      >
-        Our Memories ✦
-      </motion.button>
-    </motion.div>
-  );
-}
-
-// ── MAIN EXPORT ───────────────────────────────────────────────────────────────
-export default function CakeStage({ onComplete }) {
-  const [phase, setPhase] = useState('wish');
-
-  const handleBlow = () => {
-    setPhase('blown');
-    confetti({ particleCount: 200, spread: 80, origin: { y: 0.6 }, colors: ['#f472b6', '#ffffff', '#db2777'] });
-  };
-
-  const handleCut = () => {
-    setPhase('cut');
-    confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#f472b6', '#c084fc', '#ffffff', '#db2777'] });
-  };
-
-  return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{ background: 'linear-gradient(160deg,#fff0f5 0%,#fde8f0 45%,#f3e8ff 100%)' }}>
-      <div className="relative z-10 flex flex-col items-center w-full max-w-md">
-        <AnimatePresence mode="wait">
-          {phase === 'wish'  && <WishPhase   onNext={() => setPhase('cake')} />}
-          {phase === 'cake'  && <CakeUnblown onBlow={handleBlow} />}
-          {phase === 'blown' && <CakeBlown   onCut={handleCut} />}
-          {phase === 'cut'   && <CakeCut     onComplete={onComplete} />}
+      <div className="relative" style={{ height: 30 }}>
+        <AnimatePresence>
+          {lit && (
+            <motion.div
+              key="flame"
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 1.5, opacity: 0, y: -15 }}
+              transition={{ duration: 0.25 }}
+            >
+              <Flame delay={index} />
+            </motion.div>
+          )}
         </AnimatePresence>
+        <AnimatePresence>
+          {!lit && (
+            <motion.div
+              key="smoke"
+              initial={{ scale: 0.5, opacity: 1, y: 0 }}
+              animate={{ scale: 2, opacity: 0, y: -35 }}
+              transition={{ duration: 0.7 }}
+              className="absolute left-1/2 -translate-x-1/2"
+              style={{ fontSize: 18, pointerEvents: 'none' }}
+            >
+              💨
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+      <motion.div
+        animate={lit ? { background: 'linear-gradient(180deg,#FFE4EC,#db2777)' } : { background: '#F8D0D8' }}
+        style={{ width: 8, height: 30, borderRadius: 3, boxShadow: lit ? '0 0 6px rgba(219,39,119,0.4)' : 'none' }}
+      />
+      <div style={{ width: 5, height: 5, borderRadius: '0 0 3px 3px', background: '#db2777', opacity: lit ? 0.6 : 0 }} />
+    </motion.div>
+  );
+}
 
-        {/* Progress Dots */}
-        <div className="flex gap-5 mt-20">
-          {['wish', 'cake', 'blown', 'cut'].map(p => (
-            <div key={p} style={{ 
-              width: 14, height: 14, borderRadius: '50%', 
-              background: phase === p ? '#db2777' : '#f9a8d4', 
-              opacity: phase === p ? 1 : 0.4, 
-              transition: 'all 0.4s ease',
-              boxShadow: phase === p ? '0 0 10px rgba(219, 39, 119, 0.4)' : 'none'
-            }} />
-          ))}
+function Cake({ litCount }) {
+  return (
+    <motion.div
+      initial={{ scale: 0.8, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ duration: 0.6, ease: [0.22, 0.68, 0, 1.2] }}
+      className="relative flex flex-col items-center"
+    >
+      <motion.div
+        animate={{ rotate: [0, 1, 0, -1, 0] }}
+        transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
+      >
+        <div style={{
+          width: 180, height: 180, borderRadius: '50%',
+          background: 'rgba(255,255,255,0.7)', backdropFilter: 'blur(10px)',
+          border: '4px solid rgba(236,72,153,0.35)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontSize: '100px',
+          boxShadow: '0 20px 50px rgba(219,39,119,0.2)',
+          userSelect: 'none',
+        }}>
+          🎂
         </div>
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="mt-3 text-sm font-black tracking-wider"
+        style={{ color: '#ec4899' }}
+      >
+        {litCount > 0 ? `${litCount} candle${litCount > 1 ? 's' : ''} left` : 'all blown out! ✨'}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+export default function CakeStage({ onComplete }) {
+  const TOTAL = 5;
+  const [candles, setCandles] = useState(Array(TOTAL).fill(true));
+  const [done, setDone] = useState(false);
+  const hasConfettied = useRef(false);
+
+  const handleBlow = useCallback((index) => {
+    setCandles(prev => {
+      const next = [...prev];
+      if (!next[index]) return prev;
+      next[index] = false;
+      return next;
+    });
+  }, []);
+
+  const allBlown = candles.every(c => !c);
+  const litCount = candles.filter(Boolean).length;
+
+  useEffect(() => {
+    if (allBlown && litCount === 0 && !hasConfettied.current) {
+      hasConfettied.current = true;
+      confetti({ particleCount: 300, spread: 120, origin: { y: 0.5 }, colors: ['#db2777', '#ffffff', '#f472b6', '#ec4899'] });
+      const t = setTimeout(() => setDone(true), 800);
+      return () => clearTimeout(t);
+    }
+  }, [allBlown, litCount]);
+
+  return (
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      style={{ background: 'linear-gradient(160deg,#FFF0F5 0%,#FFE4EC 45%,#FADADD 100%)' }}
+    >
+      <div className="relative z-10 flex flex-col items-center w-full max-w-md px-6">
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          style={{
+            fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic',
+            fontSize: 28, fontWeight: 700, color: '#1f0a12', marginBottom: 30,
+          }}
+        >
+          {allBlown ? 'you did it! 🎉' : 'blow out the candles...'}
+        </motion.p>
+
+        {/* Candles */}
+        <motion.div
+          className="flex items-end justify-center gap-1"
+          style={{ height: 70, marginBottom: 10 }}
+          animate={done ? { opacity: 0, y: -20 } : {}}
+          transition={{ duration: 0.5 }}
+        >
+          {candles.map((lit, i) => (
+            <Candle key={i} lit={lit} index={i} total={TOTAL} onBlow={() => handleBlow(i)} />
+          ))}
+        </motion.div>
+
+        <Cake litCount={litCount} />
+
+        <AnimatePresence>
+          {done && (
+            <motion.button
+              key="btn"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -3, scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => {
+                confetti({ particleCount: 100, spread: 60, origin: { y: 0.5 }, colors: ['#db2777', '#f472b6', '#ffffff'] });
+                setTimeout(() => onComplete(), 300);
+              }}
+              style={{
+                marginTop: 40,
+                background: 'linear-gradient(135deg,#db2777,#ec4899,#be185d)',
+                color: 'white', border: 'none', padding: '18px 50px', borderRadius: 60,
+                fontFamily: "'DM Sans',sans-serif", fontSize: 16, fontWeight: 900,
+                letterSpacing: '0.18em', textTransform: 'uppercase', cursor: 'pointer',
+                boxShadow: '0 12px 35px rgba(219,39,119,0.4)',
+              }}
+            >
+              Our Memories ✦
+            </motion.button>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

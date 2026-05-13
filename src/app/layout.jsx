@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Happy Birthday my girl",
-  description: "Created with love",
+  title: "Happy Birthday Krishna Sri Vanyamae",
+  description: "Made with love for an amazing friend",
 };
 
 export default function RootLayout({ children }) {

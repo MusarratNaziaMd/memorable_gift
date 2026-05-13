@@ -3,10 +3,10 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const subLabels = {
-  3: 'hold your breath, my love...',
+  3: 'hold your breath...',
   2: 'something beautiful is coming...',
-  1: 'almost there, darling...',
-  0: "it's time ♡",
+  1: 'almost there...',
+  0: "it's time ✨",
 };
 
 const activeDots = {
@@ -32,16 +32,16 @@ export default function Countdown({ onComplete }) {
   return (
     <div
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
-      style={{ background: 'linear-gradient(135deg, #fff0f5 0%, #fde8f0 40%, #fce4f2 70%, #f9e4fb 100%)' }}
+      style={{ background: 'linear-gradient(135deg, #FFF0F5 0%, #FFE4EC 40%, #FADADD 70%, #FFF5F7 100%)' }}
     >
-      {/* Petal blobs */}
+      {/* Warm blobs */}
       <div className="absolute -top-16 -left-12 w-72 h-72 opacity-20 pointer-events-none"
-        style={{ background: '#fda4cf', borderRadius: '50% 0 50% 0' }} />
+        style={{ background: '#db2777', borderRadius: '50% 0 50% 0' }} />
       <div className="absolute -bottom-8 -right-5 w-48 h-48 opacity-15 pointer-events-none"
-        style={{ background: '#f9a8d4', borderRadius: '0 50% 0 50%' }} />
+        style={{ background: '#ec4899', borderRadius: '0 50% 0 50%' }} />
 
-      {/* Floating petals */}
-      {['🌸', '✿', '🌷', '✦', '🌸', '⁎'].map((icon, i) => (
+      {/* Floating icons */}
+      {['✦', '🌙', '✨', '🌟', '✦', '🦋'].map((icon, i) => (
         <motion.span
           key={i}
           className="absolute pointer-events-none text-sm"
@@ -69,11 +69,11 @@ export default function Countdown({ onComplete }) {
         <div
           className="flex items-center gap-3 mb-8"
           // style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 300, letterSpacing: '0.22em', color: '#d4789e', textTransform: 'uppercase' }}
-          style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', fontWeight: 600, letterSpacing: '0.22em', color: '#c25a83', textTransform: 'uppercase' }}
+          style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', fontWeight: 600, letterSpacing: '0.22em', color: '#8c5c72', textTransform: 'uppercase' }}
         >
-          <span style={{ display: 'block', width: 40, height: '0.5px', background: 'linear-gradient(90deg, transparent, #f9a8d4)' }} />
-          something magical awaits
-          <span style={{ display: 'block', width: 40, height: '0.5px', background: 'linear-gradient(90deg, #f9a8d4, transparent)' }} />
+          <span style={{ display: 'block', width: 40, height: '0.5px', background: 'linear-gradient(90deg, transparent, #f472b6)' }} />
+          something special awaits
+          <span style={{ display: 'block', width: 40, height: '0.5px', background: 'linear-gradient(90deg, #f472b6, transparent)' }} />
         </div>
 
         {/* Number ring */}
@@ -83,14 +83,14 @@ export default function Countdown({ onComplete }) {
             width: 220,
             height: 220,
             borderRadius: '50%',
-            border: '1.5px solid rgba(244,114,182,0.25)',
-            background: 'rgba(255,255,255,0.55)',
-            boxShadow: '0 0 0 12px rgba(253,216,229,0.18), 0 0 0 24px rgba(253,216,229,0.08)',
+            border: '1.5px solid rgba(219, 39, 119,0.25)',
+            background: 'rgba(255, 242, 248,0.55)',
+            boxShadow: '0 0 0 12px rgba(219, 39, 119,0.12), 0 0 0 24px rgba(219, 39, 119,0.06)',
           }}
         >
           {/* Inner dashed ring */}
           <div className="absolute inset-2 rounded-full pointer-events-none"
-            style={{ border: '0.5px dashed rgba(244,114,182,0.3)' }} />
+            style={{ border: '0.5px dashed rgba(219, 39, 119,0.25)' }} />
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -106,7 +106,7 @@ export default function Countdown({ onComplete }) {
                     fontFamily: "'Cormorant Garamond', serif",
                     fontSize: '130px',
                     fontWeight: 600,
-                    color: '#c2185b',
+                    color: '#db2777',
                     lineHeight: 1,
                     letterSpacing: '-2px',
                     display: 'block',
@@ -120,7 +120,7 @@ export default function Countdown({ onComplete }) {
                   transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
                   style={{ fontSize: '60px', display: 'block' }}
                 >
-                  🌸
+                  ✨
                 </motion.span>
               )}
             </motion.div>
@@ -135,7 +135,7 @@ export default function Countdown({ onComplete }) {
               animate={{
                 scale: activeDots[count].includes(i) ? 1.25 : 1,
                 opacity: activeDots[count].includes(i) ? 1 : 0.35,
-                background: activeDots[count].includes(i) ? '#ec4899' : '#f9a8d4',
+                background: activeDots[count].includes(i) ? '#db2777' : '#f472b6',
               }}
               transition={{ duration: 0.4 }}
               style={{ width: 7, height: 7, borderRadius: '50%' }}
@@ -156,7 +156,7 @@ export default function Countdown({ onComplete }) {
               fontStyle: 'italic',
               fontSize: '20px',
               fontWeight: 600,
-              color: '#8a3a65',
+              color: '#8c5c72',
               marginTop: '26px',
               letterSpacing: '0.04em',
             }}
